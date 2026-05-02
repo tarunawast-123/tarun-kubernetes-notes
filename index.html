@@ -3,135 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kubernetes Cheat Sheet</title>
+    <title>Kubernetes Cheat Sheet (Detailed)</title>
     <style>
-        body {
-          font-family: Arial, sans-serif;
-          margin: 0;
-          background: #0f172a;
-          color: #e2e8f0;
-        }
-        header {
-          background: #1e293b;
-          padding: 20px;
-          text-align: center;
-          font-size: 24px;
-          font-weight: bold;
-        }
-        .container {
-          padding: 20px;
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 20px;
-        }
-        .card {
-          background: #1e293b;
-          border-radius: 12px;
-          padding: 20px;
-          box-shadow: 0 4px 10px rgba(0,0,0,0.4);
-        }
-        .card h2 {
-          margin-top: 0;
-          color: #38bdf8;
-        }
-        table {
-          width: 100%;
-          border-collapse: collapse;
-          margin-top: 10px;
-        }
-        th, td {
-          border: 1px solid #334155;
-          padding: 8px;
-          text-align: left;
-        }
-        th {
-          background: #334155;
-        }
-        code {
-          background: #020617;
-          padding: 5px;
-          border-radius: 5px;
-          display: block;
-          overflow-x: auto;
-          margin-top: 10px;
-          color: #22c55e;
-        }
-        .highlight {
-          color: #facc15;
-          font-weight: bold;
-        }
+        body { font-family: Inter, Arial, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+        header { background: #020617; padding: 24px; text-align: center; }
+        header h1 { margin: 0; font-size: 28px; }
+        header p { margin: 6px 0 0; color: #94a3b8; }
+        .container { padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+        .card { background: #020617; border: 1px solid #1e293b; border-radius: 14px; padding: 18px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+        .card h2 { margin: 0 0 10px; color: #38bdf8; font-size: 18px; }
+        .card p { color: #cbd5f5; font-size: 14px; }
+        ul { padding-left: 18px; }
+        li { margin-bottom: 6px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        th, td { border: 1px solid #1e293b; padding: 6px; font-size: 13px; }
+        th { background: #1e293b; }
+        code { background: #000; padding: 8px; border-radius: 8px; display: block; margin-top: 8px; white-space: pre-wrap; color: #22c55e; font-size: 12px; }
+        .highlight { color: #facc15; font-weight: bold; }
     </style>
 </head>
 <body>
 
-<header>🚀 Kubernetes Cheat Sheet</header>
+<header>
+    <h1>🚀 Kubernetes Cheat Sheet (Detailed)</h1>
+    <p>Interview-ready + practical commands + definitions</p>
+</header>
 
 <div class="container">
 
     <div class="card">
         <h2>🧠 Core Components</h2>
         <table>
-            <tr><th>Component</th><th>Role</th></tr>
-            <tr><td>API Server</td><td>Cluster entry point</td></tr>
-            <tr><td>etcd</td><td>Cluster state store</td></tr>
-            <tr><td>Controller Manager</td><td>Maintains desired state</td></tr>
-            <tr><td>Scheduler</td><td>Assigns pods</td></tr>
-            <tr><td>kubelet</td><td>Runs containers</td></tr>
-            <tr><td>kube-proxy</td><td>Networking</td></tr>
+            <tr><th>Component</th><th>Definition</th></tr>
+            <tr><td>API Server</td><td>Entry point for all Kubernetes operations</td></tr>
+            <tr><td>etcd</td><td>Key-value DB storing cluster state</td></tr>
+            <tr><td>Controller Manager</td><td>Runs reconciliation loops</td></tr>
+            <tr><td>Scheduler</td><td>Assigns pods to nodes</td></tr>
+            <tr><td>kubelet</td><td>Runs containers on node</td></tr>
+            <tr><td>kube-proxy</td><td>Handles networking</td></tr>
         </table>
-        <p class="highlight">ACE Schedules → API, Controller, etcd, Scheduler</p>
+        <p class="highlight">ACE Schedules + Keep Pods Connected</p>
     </div>
 
     <div class="card">
         <h2>🔁 Controller Manager</h2>
-        <p>Runs control loops to match desired state.</p>
+        <p>Ensures actual state = desired state using control loops.</p>
         <ul>
-            <li>ReplicaSet → maintain pods</li>
-            <li>Node → health monitoring</li>
-            <li>Job → task execution</li>
+            <li>ReplicaSet → maintain pod count</li>
+            <li>Node → monitor health</li>
+            <li>Job → manage batch tasks</li>
         </ul>
     </div>
 
     <div class="card">
         <h2>🎯 Scheduler</h2>
-        <p>Assigns pods to nodes based on:</p>
+        <p>Assigns pods based on:</p>
         <ul>
             <li>CPU / Memory</li>
-            <li>Taints & Tolerations</li>
-            <li>Affinity</li>
+            <li>Taints / Tolerations</li>
+            <li>Affinity rules</li>
         </ul>
+        <p class="highlight">Only decision maker (no execution)</p>
     </div>
 
     <div class="card">
-        <h2>📦 Pod Commands</h2>
+        <h2>📦 Pods</h2>
+        <p>Smallest deployable unit. Can have multiple containers.</p>
         <code>
             kubectl get pods
-            kubectl describe pod &lt;name&gt;
+            kubectl describe pod &lt;pod&gt;
             kubectl logs -f &lt;pod&gt;
+            kubectl delete pod &lt;pod&gt;
         </code>
     </div>
 
     <div class="card">
-        <h2>❤️ Health Checks</h2>
-        <p><b>Liveness</b> → Restart container</p>
-        <p><b>Readiness</b> → Control traffic</p>
+        <h2>❤️ Liveness vs Readiness</h2>
+        <table>
+            <tr><th>Type</th><th>Meaning</th></tr>
+            <tr><td>Liveness</td><td>Restart if unhealthy</td></tr>
+            <tr><td>Readiness</td><td>Stop traffic if not ready</td></tr>
+        </table>
     </div>
 
     <div class="card">
         <h2>🚀 Deployment</h2>
-        <p>Manages pods with rolling updates</p>
+        <p>Manages pods using ReplicaSets</p>
         <code>
-            kubectl rollout status deployment app
-            kubectl rollout undo deployment app
+            kubectl create deployment nginx --image=nginx
+            kubectl get deployments
+            kubectl rollout status deployment nginx
+            kubectl rollout undo deployment nginx
         </code>
     </div>
 
     <div class="card">
         <h2>📂 Namespace</h2>
-        <p>Used for isolation and resource control</p>
+        <p>Logical isolation of resources</p>
         <code>
             kubectl create namespace dev
             kubectl get pods -n dev
+            kubectl get pods --all-namespaces
         </code>
     </div>
 
@@ -139,53 +111,66 @@
         <h2>⚡ Imperative Commands</h2>
         <code>
             kubectl run nginx --image=nginx
-            kubectl create deployment nginx --image=nginx
             kubectl expose pod nginx --port=80
+            kubectl create deployment web --image=nginx --replicas=3
         </code>
     </div>
 
     <div class="card">
-        <h2>⚙️ Config & Secrets</h2>
-        <p>ConfigMap → non-sensitive</p>
-        <p>Secret → sensitive (base64 encoded)</p>
+        <h2>⚙️ ConfigMap & Secret</h2>
+        <p>ConfigMap → non-sensitive data</p>
+        <p>Secret → sensitive data (base64 encoded)</p>
+        <code>
+            kubectl create configmap app-config --from-literal=ENV=prod
+            kubectl create secret generic app-secret --from-literal=DB_PASS=123
+        </code>
     </div>
 
     <div class="card">
         <h2>📊 Resources</h2>
+        <p>Requests = guaranteed, Limits = max usage</p>
         <code>
-            requests: cpu=2, memory=2Gi
-            limits: cpu=3, memory=4Gi
+            requests:
+            cpu: "2"
+            memory: "2Gi"
+            limits:
+            cpu: "3"
+            memory: "4Gi"
         </code>
     </div>
 
     <div class="card">
-        <h2>🌐 Ingress Flow</h2>
-        <p>Client → LB → Ingress → Service → Pod</p>
+        <h2>🌐 Ingress</h2>
+        <p>Routes external traffic to services</p>
+        <p class="highlight">Client → LB → Ingress → Service → Pod</p>
     </div>
 
     <div class="card">
-        <h2>🔄 Strategies</h2>
+        <h2>🔄 Deployment Strategies</h2>
         <ul>
-            <li>Rolling</li>
-            <li>Recreate</li>
-            <li>Blue-Green</li>
-            <li>Canary</li>
+            <li>Rolling → zero downtime</li>
+            <li>Recreate → downtime</li>
+            <li>Blue-Green → switch traffic</li>
+            <li>Canary → gradual rollout</li>
         </ul>
     </div>
 
     <div class="card">
-        <h2>⏱ Jobs</h2>
-        <p>Job → one-time task</p>
-        <p>CronJob → scheduled</p>
+        <h2>⏱ Jobs & CronJobs</h2>
+        <code>
+            apiVersion: batch/v1
+            kind: Job
+            ...
+            restartPolicy: Never
+        </code>
     </div>
 
     <div class="card">
-        <h2>🔥 Quick Commands</h2>
+        <h2>🔥 Debug & Metrics</h2>
         <code>
-            kubectl get all
-            kubectl get nodes
-            kubectl cluster-info
             kubectl top pod
+            kubectl top node
+            kubectl logs -f pod
         </code>
     </div>
 
