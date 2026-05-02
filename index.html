@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kubernetes Cheat Sheet</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          margin: 0;
+          background: #0f172a;
+          color: #e2e8f0;
+        }
+        header {
+          background: #1e293b;
+          padding: 20px;
+          text-align: center;
+          font-size: 24px;
+          font-weight: bold;
+        }
+        .container {
+          padding: 20px;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 20px;
+        }
+        .card {
+          background: #1e293b;
+          border-radius: 12px;
+          padding: 20px;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+        .card h2 {
+          margin-top: 0;
+          color: #38bdf8;
+        }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 10px;
+        }
+        th, td {
+          border: 1px solid #334155;
+          padding: 8px;
+          text-align: left;
+        }
+        th {
+          background: #334155;
+        }
+        code {
+          background: #020617;
+          padding: 5px;
+          border-radius: 5px;
+          display: block;
+          overflow-x: auto;
+          margin-top: 10px;
+          color: #22c55e;
+        }
+        .highlight {
+          color: #facc15;
+          font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>🚀 Kubernetes Cheat Sheet</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>🧠 Core Components</h2>
+        <table>
+            <tr><th>Component</th><th>Role</th></tr>
+            <tr><td>API Server</td><td>Cluster entry point</td></tr>
+            <tr><td>etcd</td><td>Cluster state store</td></tr>
+            <tr><td>Controller Manager</td><td>Maintains desired state</td></tr>
+            <tr><td>Scheduler</td><td>Assigns pods</td></tr>
+            <tr><td>kubelet</td><td>Runs containers</td></tr>
+            <tr><td>kube-proxy</td><td>Networking</td></tr>
+        </table>
+        <p class="highlight">ACE Schedules → API, Controller, etcd, Scheduler</p>
+    </div>
+
+    <div class="card">
+        <h2>🔁 Controller Manager</h2>
+        <p>Runs control loops to match desired state.</p>
+        <ul>
+            <li>ReplicaSet → maintain pods</li>
+            <li>Node → health monitoring</li>
+            <li>Job → task execution</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>🎯 Scheduler</h2>
+        <p>Assigns pods to nodes based on:</p>
+        <ul>
+            <li>CPU / Memory</li>
+            <li>Taints & Tolerations</li>
+            <li>Affinity</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>📦 Pod Commands</h2>
+        <code>
+            kubectl get pods
+            kubectl describe pod &lt;name&gt;
+            kubectl logs -f &lt;pod&gt;
+        </code>
+    </div>
+
+    <div class="card">
+        <h2>❤️ Health Checks</h2>
+        <p><b>Liveness</b> → Restart container</p>
+        <p><b>Readiness</b> → Control traffic</p>
+    </div>
+
+    <div class="card">
+        <h2>🚀 Deployment</h2>
+        <p>Manages pods with rolling updates</p>
+        <code>
+            kubectl rollout status deployment app
+            kubectl rollout undo deployment app
+        </code>
+    </div>
+
+    <div class="card">
+        <h2>📂 Namespace</h2>
+        <p>Used for isolation and resource control</p>
+        <code>
+            kubectl create namespace dev
+            kubectl get pods -n dev
+        </code>
+    </div>
+
+    <div class="card">
+        <h2>⚡ Imperative Commands</h2>
+        <code>
+            kubectl run nginx --image=nginx
+            kubectl create deployment nginx --image=nginx
+            kubectl expose pod nginx --port=80
+        </code>
+    </div>
+
+    <div class="card">
+        <h2>⚙️ Config & Secrets</h2>
+        <p>ConfigMap → non-sensitive</p>
+        <p>Secret → sensitive (base64 encoded)</p>
+    </div>
+
+    <div class="card">
+        <h2>📊 Resources</h2>
+        <code>
+            requests: cpu=2, memory=2Gi
+            limits: cpu=3, memory=4Gi
+        </code>
+    </div>
+
+    <div class="card">
+        <h2>🌐 Ingress Flow</h2>
+        <p>Client → LB → Ingress → Service → Pod</p>
+    </div>
+
+    <div class="card">
+        <h2>🔄 Strategies</h2>
+        <ul>
+            <li>Rolling</li>
+            <li>Recreate</li>
+            <li>Blue-Green</li>
+            <li>Canary</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>⏱ Jobs</h2>
+        <p>Job → one-time task</p>
+        <p>CronJob → scheduled</p>
+    </div>
+
+    <div class="card">
+        <h2>🔥 Quick Commands</h2>
+        <code>
+            kubectl get all
+            kubectl get nodes
+            kubectl cluster-info
+            kubectl top pod
+        </code>
+    </div>
+
+</div>
+
+</body>
+</html>
